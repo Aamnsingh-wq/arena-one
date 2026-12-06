@@ -74,8 +74,8 @@ function OverviewTab({ overview }: { overview: Overview }) {
     <>
       <div className="stat-grid">
         <Stat icon={Users} label="Players" value={formatNumber(overview.players)} />
-        <Stat icon={Shield} label="Teams" value={formatNumber(overview.teams)} accent="var(--violet)" />
-        <Stat icon={Trophy} label="Active events" value={overview.activeTournaments} accent="var(--lime)" />
+        <Stat icon={Shield} label="Teams" value={formatNumber(overview.teams)} accent="var(--brand-deep)" />
+        <Stat icon={Trophy} label="Active events" value={overview.activeTournaments} accent="var(--gold)" />
         <Stat icon={Trophy} label="Completed" value={overview.completedTournaments} accent="var(--text-3)" />
       </div>
       <section className="card panel-glow">
@@ -88,7 +88,7 @@ function OverviewTab({ overview }: { overview: Overview }) {
         </div>
       </section>
       <section className="card"><h2 className="card-title">Action queue</h2>
-        <ul className="list">{queues.map((queue) => <li key={queue.href} className="list-item"><span><strong style={{ fontFamily: "var(--font-display)", fontSize: 22, marginRight: 10, color: queue.value ? "var(--amber)" : "var(--text-3)" }}>{queue.value}</strong>{queue.label}</span><Link className="link" href={queue.href}>Open</Link></li>)}</ul>
+        <ul className="list">{queues.map((queue) => <li key={queue.href} className="list-item"><span><strong style={{ fontFamily: "var(--font-display)", fontSize: 22, marginRight: 10, color: queue.value ? "var(--gold)" : "var(--text-3)" }}>{queue.value}</strong>{queue.label}</span><Link className="link" href={queue.href}>Open</Link></li>)}</ul>
       </section>
     </>
   );

@@ -51,8 +51,8 @@ export default async function TeamProfilePage({ params }: Props) {
       <div className="container page">
         <div className="stat-grid" style={{ marginBottom: 32 }}>
           <Stat icon={Users} label="Roster" value={`${team.roster.length}/${rosterMax}`} />
-          <Stat icon={Trophy} label="Match wins" value={stats?.match_wins ?? 0} accent="var(--lime)" />
-          <Stat icon={CalendarDays} label="Events played" value={stats?.tournaments_played ?? 0} accent="var(--violet)" />
+          <Stat icon={Trophy} label="Match wins" value={stats?.match_wins ?? 0} accent="var(--gold)" />
+          <Stat icon={CalendarDays} label="Events played" value={stats?.tournaments_played ?? 0} accent="var(--brand-deep)" />
         </div>
 
         <div className="layout-sidebar">
@@ -64,7 +64,7 @@ export default async function TeamProfilePage({ params }: Props) {
                   <div className="roster-card" key={member.playerId}>
                     <Avatar name={member.displayName} src={member.avatarUrl} />
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div className="who-name">{member.displayName}{member.role === "captain" && <Crown size={14} style={{ color: "var(--amber)", marginLeft: 6, verticalAlign: "-2px" }} aria-label="Captain" />}</div>
+                      <div className="who-name">{member.displayName}{member.role === "captain" && <Crown size={14} style={{ color: "var(--gold)", marginLeft: 6, verticalAlign: "-2px" }} aria-label="Captain" />}</div>
                       <div className="who-sub">@{member.username}</div>
                     </div>
                     {isCaptain && member.role !== "captain" && <RosterAction teamId={team.id} playerId={member.playerId} mode="remove" label={member.displayName} />}

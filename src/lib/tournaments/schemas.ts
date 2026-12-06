@@ -16,7 +16,7 @@ const tournamentFields = z.object({
   capacity: z.number().int().min(2).max(4096),
   teamSize: z.number().int().min(1).max(100).default(1),
   prizeLabel: z.string().trim().min(1).max(100).default("Community points"),
-  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#00e5ff"),
+  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#e11d48"),
   bannerUrl: httpUrl.nullable().optional(),
 });
 

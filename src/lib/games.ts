@@ -20,5 +20,5 @@ export function gameTeamMax(slug: string | null | undefined) {
 }
 
 export function gameAccent(slug: string | null | undefined) {
-  return (slug && bySlug.get(slug)?.accent) || "#00e5ff";
+  return (slug && bySlug.get(slug)?.accent) || "#e11d48";
 }

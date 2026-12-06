@@ -7,7 +7,7 @@ import type { Entrant, MatchRow } from "@/lib/platform-types";
 function Slot({ slot, decided }: { slot: BracketSlot; decided: boolean }) {
   const state = slot.isWinner ? "winner" : slot.isBye ? "bye" : !slot.registrationId ? "tbd" : decided ? "loser" : "";
   const name = slot.href ? <Link href={slot.href} className="name">{slot.name}</Link> : <span className="name">{slot.name}</span>;
-  return <div className={`bracket-slot ${state}`}>{name}{slot.isWinner && <Crown size={14} style={{ color: "var(--lime)", flex: "none" }} aria-label="Winner" />}</div>;
+  return <div className={`bracket-slot ${state}`}>{name}{slot.isWinner && <Crown size={14} style={{ color: "var(--ok)", flex: "none" }} aria-label="Winner" />}</div>;
 }
 
 export function Bracket({ matches, entrants }: { matches: MatchRow[]; entrants: Entrant[] }) {
@@ -20,7 +20,7 @@ export function Bracket({ matches, entrants }: { matches: MatchRow[]; entrants: 
   return (
     <>
       {champion && (
-        <div className="champion"><Crown size={30} /><div><p className="eyebrow" style={{ margin: 0, color: "var(--amber)" }}>Champion</p><strong style={{ fontFamily: "var(--font-display)", fontSize: 24 }}>{champion.name}</strong></div></div>
+        <div className="champion"><Crown size={30} /><div><p className="eyebrow" style={{ margin: 0, color: "var(--gold)" }}>Champion</p><strong style={{ fontFamily: "var(--font-display)", fontSize: 24 }}>{champion.name}</strong></div></div>
       )}
       <div className="bracket-scroll" tabIndex={0} aria-label="Tournament bracket (scroll horizontally)">
         <div className="bracket">

@@ -20,7 +20,7 @@ export default async function RewardsPage() {
     <main className="page container">
       <PageHeader eyebrow="Reward vault" title={<>Turn wins into <span className="gradient-text">rewards</span></>} lead="Earn points for placements and participation, then redeem them here.">
         {viewer ? (
-          <div className="stat" style={{ "--stat-accent": "var(--lime)", minWidth: 220 } as React.CSSProperties}><div className="stat-label"><Coins size={14} />Your balance</div><div className="stat-value" style={{ color: "var(--lime)" }}>{formatNumber(viewer.points)}</div></div>
+          <div className="stat" style={{ "--stat-accent": "var(--gold)", minWidth: 220 } as React.CSSProperties}><div className="stat-label"><Coins size={14} />Your balance</div><div className="stat-value" style={{ color: "var(--gold)" }}>{formatNumber(viewer.points)}</div></div>
         ) : <Link className="btn btn-primary" href="/login?next=/rewards"><LogIn size={16} />Log in to redeem</Link>}
       </PageHeader>
 

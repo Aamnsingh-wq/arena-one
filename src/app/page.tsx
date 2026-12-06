@@ -90,12 +90,12 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="card panel-glow">
-            <div className="spread" style={{ marginBottom: 8 }}><h3 className="card-title" style={{ margin: 0 }}><Crown size={18} style={{ verticalAlign: "-3px", color: "var(--amber)", marginRight: 8 }} />Top players</h3><Link className="link" href="/leaderboard">Full board <ArrowRight size={15} /></Link></div>
+            <div className="spread" style={{ marginBottom: 8 }}><h3 className="card-title" style={{ margin: 0 }}><Crown size={18} style={{ verticalAlign: "-3px", color: "var(--gold)", marginRight: 8 }} />Top players</h3><Link className="link" href="/leaderboard">Full board <ArrowRight size={15} /></Link></div>
             {topPlayers.length ? (
               <ol className="list">
                 {topPlayers.map((player, index) => (
                   <li key={player.player_id} className="list-item">
-                    <span className="who"><span className="rank-cell" style={{ width: 28, color: index === 0 ? "var(--amber)" : undefined }}>{index + 1}</span><Avatar name={player.display_name || player.username} src={player.avatar_url} /><span style={{ minWidth: 0 }}><span className="who-name" style={{ display: "block" }}>{player.display_name || player.username}</span><span className="who-sub">@{player.username} · {player.match_wins} wins</span></span></span>
+                    <span className="who"><span className="rank-cell" style={{ width: 28, color: index === 0 ? "var(--gold)" : undefined }}>{index + 1}</span><Avatar name={player.display_name || player.username} src={player.avatar_url} /><span style={{ minWidth: 0 }}><span className="who-name" style={{ display: "block" }}>{player.display_name || player.username}</span><span className="who-sub">@{player.username} · {player.match_wins} wins</span></span></span>
                     <span className="amount-plus">{formatNumber(player.points_earned)} pts</span>
                   </li>
                 ))}

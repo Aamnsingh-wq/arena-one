@@ -63,10 +63,10 @@ export default async function DashboardPage() {
         </div>
       )}
       <div className="stat-grid reveal reveal-2" style={{ marginBottom: 32 }}>
-        <Stat icon={Coins} label="Reward points" value={formatNumber(viewer.points)} accent="var(--lime)" />
+        <Stat icon={Coins} label="Reward points" value={formatNumber(viewer.points)} accent="var(--gold)" />
         <Stat icon={Trophy} label="Active entries" value={entryCount.count ?? 0} />
-        <Stat icon={Gamepad2} label="Linked games" value={accounts.data?.length ?? 0} accent="var(--violet)" />
-        <Stat icon={Bell} label="Unread alerts" value={unread} accent="var(--magenta)" />
+        <Stat icon={Gamepad2} label="Linked games" value={accounts.data?.length ?? 0} accent="var(--brand-deep)" />
+        <Stat icon={Bell} label="Unread alerts" value={unread} accent="var(--brand-hot)" />
       </div>
 
       <div className="layout-sidebar">

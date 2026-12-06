@@ -67,7 +67,7 @@ export default async function TournamentPage({ params }: Props) {
           <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/tournaments">Tournaments</Link><ChevronRight size={14} /><span>{gameName(tournament.game)}</span></nav>
           <div className="row"><Badge status={tournament.status} /><span className="badge">{gameName(tournament.game)}</span><span className="badge">{tournament.teamSize > 1 ? `${tournament.teamSize}-player teams` : "Solo"}</span></div>
           <h1>{tournament.name}</h1>
-          <div className="meta" style={{ fontSize: 15 }}><span>Starts {formatDateTime(tournament.startsAt)}</span><span>· {FORMAT_LABELS[tournament.format]}</span><span>· Prize: <strong style={{ color: "var(--lime)" }}>{tournament.prizeLabel}</strong></span></div>
+          <div className="meta" style={{ fontSize: 15 }}><span>Starts {formatDateTime(tournament.startsAt)}</span><span>· {FORMAT_LABELS[tournament.format]}</span><span>· Prize: <strong style={{ color: "var(--gold)" }}>{tournament.prizeLabel}</strong></span></div>
         </div>
       </section>
 
@@ -120,7 +120,7 @@ export default async function TournamentPage({ params }: Props) {
                 <div className="fact"><dt>Registration opens</dt><dd>{formatDateTime(tournament.registrationOpensAt)}</dd></div>
                 <div className="fact"><dt>Registration closes</dt><dd>{formatDateTime(tournament.registrationClosesAt)}</dd></div>
                 <div className="fact"><dt>Starts</dt><dd>{formatDateTime(tournament.startsAt)}</dd></div>
-                <div className="fact"><dt>Prize</dt><dd style={{ color: "var(--lime)" }}>{tournament.prizeLabel}</dd></div>
+                <div className="fact"><dt>Prize</dt><dd style={{ color: "var(--gold)" }}>{tournament.prizeLabel}</dd></div>
               </dl>
             </div>
           </aside>

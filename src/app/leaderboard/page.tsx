@@ -30,7 +30,7 @@ export default async function LeaderboardPage({ searchParams }: Props) {
               <div className="podium">
                 {[players[1], players[0], players[2]].map((player, index) => (
                   <div key={player.player_id} className={`podium-card ${PODIUM[index].className} reveal reveal-${index + 2}`}>
-                    {index === 1 && <Crown size={26} style={{ color: "var(--amber)", position: "absolute", top: 12, left: "50%", transform: "translateX(-50%)" }} />}
+                    {index === 1 && <Crown size={26} style={{ color: "var(--gold)", position: "absolute", top: 12, left: "50%", transform: "translateX(-50%)" }} />}
                     <Avatar name={player.display_name || player.username} src={player.avatar_url} size="lg" />
                     <div className="podium-rank">{PODIUM[index].label}</div>
                     <div className="podium-name">{player.display_name || player.username}</div>
@@ -46,9 +46,9 @@ export default async function LeaderboardPage({ searchParams }: Props) {
                 <tbody>
                   {players.map((player, index) => (
                     <tr key={player.player_id}>
-                      <td className="rank-cell" style={index < 3 ? { color: ["var(--amber)", "#c8d2e6", "#cd7f32"][index] } : undefined}>{index + 1}</td>
+                      <td className="rank-cell" style={index < 3 ? { color: ["var(--gold)", "#c8d2e6", "#cd7f32"][index] } : undefined}>{index + 1}</td>
                       <td><span className="who"><Avatar name={player.display_name || player.username} src={player.avatar_url} /><span style={{ minWidth: 0 }}><span className="who-name" style={{ display: "block" }}>{player.display_name || player.username}</span><span className="who-sub">@{player.username}</span></span></span></td>
-                      <td className="num" style={{ color: "var(--lime)" }}>{formatNumber(player.points_earned)}</td>
+                      <td className="num" style={{ color: "var(--gold)" }}>{formatNumber(player.points_earned)}</td>
                       <td className="num">{player.match_wins}</td>
                       <td className="num hide-xs">{player.tournaments_played}</td>
                     </tr>
@@ -65,7 +65,7 @@ export default async function LeaderboardPage({ searchParams }: Props) {
             <tbody>
               {teams.map((team, index) => (
                 <tr key={team.team_id}>
-                  <td className="rank-cell" style={index < 3 ? { color: ["var(--amber)", "#c8d2e6", "#cd7f32"][index] } : undefined}>{index + 1}</td>
+                  <td className="rank-cell" style={index < 3 ? { color: ["var(--gold)", "#c8d2e6", "#cd7f32"][index] } : undefined}>{index + 1}</td>
                   <td><Link className="who" href={`/teams/${team.slug}`}><Avatar name={team.name} src={team.logo_url} /><span className="who-name">{team.name}</span></Link></td>
                   <td className="hide-xs"><span className="badge">{gameName(team.game_slug)}</span></td>
                   <td className="num">{team.match_wins}</td>

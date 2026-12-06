@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "ARENA", title: "ARENA — Community Esports Tournaments", description: "Brackets, teams, leaderboards, and rewards for your gaming community." },
 };
 
-export const viewport: Viewport = { themeColor: "#05060a", colorScheme: "dark", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

@@ -37,7 +37,7 @@ export function CreateTournamentForm() {
         <label className="field"><span>Capacity</span><input name="capacity" type="number" min={2} max={4096} defaultValue={16} required /></label>
         <label className="field"><span>Team size</span><input name="teamSize" type="number" min={1} max={100} defaultValue={1} required /></label>
         <label className="field"><span>Prize</span><input name="prize" defaultValue="Community points" maxLength={100} required /></label>
-        <label className="field"><span>Accent colour</span><input name="accent" type="color" defaultValue="#00e5ff" style={{ padding: 4 }} /></label>
+        <label className="field"><span>Accent colour</span><input name="accent" type="color" defaultValue="#e11d48" style={{ padding: 4 }} /></label>
         <label className="field full"><span>Description & rules</span><textarea name="description" maxLength={5000} /></label>
       </div>
       <div><button className="btn btn-primary" type="submit" disabled={busy}><SubmitLabel busy={busy}><Plus size={16} />Create draft</SubmitLabel></button></div>
