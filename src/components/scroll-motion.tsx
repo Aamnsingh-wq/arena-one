@@ -33,7 +33,8 @@ export function ScrollMotion() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion() || !("IntersectionObserver" in window) || !("animate" in Element.prototype)) return;
+    if (!("IntersectionObserver" in window) || !("animate" in Element.prototype)) return;
+    const reduced = reducedMotion(); // reduced motion: opacity-only fade, no travel
     const root = document.documentElement;
     const token = (name: string, fallback: number) => parseFloat(getComputedStyle(root).getPropertyValue(name)) || fallback;
     const seen = new WeakSet<Element>();
@@ -62,14 +63,14 @@ export function ScrollMotion() {
 
     const scan = () => {
       const y = token("--rv-y", 20);
-      const duration = token("--rv-dur", 0.8) * 1000;
+      const duration = reduced ? 450 : token("--rv-dur", 0.8) * 1000;
       document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
         if (seen.has(el)) return;
         seen.add(el);
         if (el.closest(SKIP) || insideHeld(el)) return;
         if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return; // already visible (or above): leave alone
         const animation = el.animate(
-          [{ opacity: 0, transform: `translate3d(0, ${y}px, 0)` }, { opacity: 1, transform: "translate3d(0, 0, 0)" }],
+          reduced ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translate3d(0, ${y}px, 0)` }, { opacity: 1, transform: "translate3d(0, 0, 0)" }],
           { duration, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" },
         );
         animation.pause();

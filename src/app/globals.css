@@ -594,7 +594,16 @@ html[data-scrolled] .site-header::after { opacity: .35; }
   .tournament-card:hover .card-art::after, .game-tile:hover::after { transform: rotate(45deg); }
   .btn-primary:hover { filter: none; background-position: 0 0; }
 }
+/* Reduced motion: remove movement (sliding, lifting, scaling, drifting, looping) but keep calm opacity/colour fades. */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg::after, .cta-band::before, .event-hero::after, .team-banner::before { animation: none; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+  .hero-grid, .hero-orb, .marquee-track, .hero-bg::after, .cta-band::before, .event-hero::after, .team-banner::before, .pulse, .skeleton { animation: none; }
+  .reveal { animation-name: fade-in; animation-duration: .5s; }
+  .card-hover:hover, .game-tile:hover, .podium-card:hover, .roster-card:hover, .tournament-card:hover, .btn:hover { transform: none; }
+  .hero-feature .tournament-card:hover { transform: rotate(-2deg); }
+  .btn:active, .chip:active, .tab:active, .icon-btn:active { transform: none; }
+  .tournament-card:hover .card-art::after, .game-tile:hover::after { transform: rotate(45deg); }
+  .modal { transform: none; }
+  .mobile-nav { transform: none; }
 }
