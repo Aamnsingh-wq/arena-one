@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LogIn, UserPlus, Users } from "lucide-react";
+import { useConfirm } from "@/components/confirm-dialog";
 import { FeedbackNotice, SubmitLabel } from "@/components/feedback";
 import { Badge } from "@/components/ui";
 import { useApi } from "@/components/use-api";
@@ -21,6 +22,7 @@ export type RegistrationState = {
 
 export function RegistrationPanel({ state }: { state: RegistrationState }) {
   const { run, busy, feedback } = useApi();
+  const { confirm: ask, dialog } = useConfirm();
   const open = state.status === "registration_open" && new Date(state.closesAt).getTime() > Date.now();
   const teamEvent = state.teamSize > 1;
 
@@ -31,11 +33,12 @@ export function RegistrationPanel({ state }: { state: RegistrationState }) {
         <div className="spread"><span className="muted">Your entry{state.registration.viaTeam ? ` (${state.registration.viaTeam})` : ""}</span><Badge status={state.registration.status} /></div>
         {state.registration.status === "pending" && <p className="faint" style={{ fontSize: 13 }}>An admin will review your entry before the bracket is drawn.</p>}
         {state.registration.canWithdraw && (
-          <button className="btn btn-danger btn-block" type="button" disabled={busy} onClick={() => { if (confirm("Withdraw from this tournament?")) void run(`/api/registrations/${state.registration!.id}`, "DELETE", undefined, "You have withdrawn."); }}>
+          <button className="btn btn-danger btn-block" type="button" disabled={busy} onClick={async () => { if (await ask("Withdraw from this tournament?", { title: "Withdraw entry", confirmLabel: "Withdraw", cancelLabel: "Stay in", tone: "danger" })) void run(`/api/registrations/${state.registration!.id}`, "DELETE", undefined, "You have withdrawn."); }}>
             <SubmitLabel busy={busy}>Withdraw entry</SubmitLabel>
           </button>
         )}
         <FeedbackNotice feedback={feedback} />
+        {dialog}
       </div>
     );
   }

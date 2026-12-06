@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Inter, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ScrollMotion } from "@/components/scroll-motion";
 import "./globals.css";
 
 const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap" });
@@ -19,9 +20,10 @@ export const viewport: Viewport = { themeColor: "#05060a", colorScheme: "dark", 
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${chakra.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${chakra.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
+        <ScrollMotion />
         <SiteHeader />
         <div id="main">{children}</div>
         <SiteFooter />

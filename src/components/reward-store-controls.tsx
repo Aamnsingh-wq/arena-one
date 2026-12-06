@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Coins } from "lucide-react";
+import { useConfirm } from "@/components/confirm-dialog";
 import { FeedbackNotice, SubmitLabel } from "@/components/feedback";
 import { useApi } from "@/components/use-api";
 
@@ -9,13 +10,14 @@ type Props = { rewardId: string; rewardName: string; pointsCost: number; balance
 
 export function RedeemButton({ rewardId, rewardName, pointsCost, balance, outOfStock }: Props) {
   const { run, busy, feedback } = useApi();
+  const { confirm: ask, dialog } = useConfirm();
   // One key per redemption attempt: retries and double clicks replay the same
   // request instead of charging twice. A fresh key is minted after success.
   const key = useRef<string | null>(null);
   const short = balance < pointsCost;
 
   async function redeem() {
-    if (!confirm(`Redeem "${rewardName}" for ${pointsCost.toLocaleString("en-IN")} points?`)) return;
+    if (!(await ask(`Redeem "${rewardName}" for ${pointsCost.toLocaleString("en-IN")} points?`, { title: "Redeem reward", confirmLabel: "Redeem" }))) return;
     key.current ??= crypto.randomUUID();
     const result = await run<{ status: string }>(`/api/rewards/${rewardId}/redeem`, "POST", { idempotencyKey: key.current },
       (data) => (data.status === "already_redeemed" ? "That redemption was already processed." : "Redeemed! An admin will fulfil your reward shortly."));
@@ -28,6 +30,7 @@ export function RedeemButton({ rewardId, rewardName, pointsCost, balance, outOfS
         <SubmitLabel busy={busy} busyText="Redeeming…"><Coins size={16} />{outOfStock ? "Out of stock" : short ? `Need ${(pointsCost - balance).toLocaleString("en-IN")} more` : "Redeem"}</SubmitLabel>
       </button>
       <FeedbackNotice feedback={feedback} />
+      {dialog}
     </div>
   );
 }

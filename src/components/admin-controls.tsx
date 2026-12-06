@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Check, GitBranch, Plus, X } from "lucide-react";
+import { useConfirm } from "@/components/confirm-dialog";
 import { FeedbackNotice, SubmitLabel } from "@/components/feedback";
 import { useApi } from "@/components/use-api";
 import { GAMES } from "@/lib/games";
@@ -55,17 +56,19 @@ const NEXT_STATUS: Record<string, { status: string; label: string }[]> = {
 
 export function TournamentActions({ id, status, format }: { id: string; status: string; format: string }) {
   const { run, busy, feedback } = useApi();
+  const { confirm: ask, dialog } = useConfirm();
   const canBracket = format === "single_elimination" && ["registration_open", "upcoming", "live"].includes(status);
   return (
     <div className="stack" style={{ gap: 8 }}>
       <div className="admin-row-actions">
         {(NEXT_STATUS[status] ?? []).map((action) => (
           <button key={action.status} className={`btn btn-sm ${action.status === "cancelled" ? "btn-danger" : "btn-ghost"}`} type="button" disabled={busy}
-            onClick={() => { if (action.status !== "cancelled" || confirm("Cancel this tournament?")) void run(`/api/admin/tournaments/${id}`, "PATCH", { status: action.status }, `Status → ${action.label}`); }}>{action.label}</button>
+            onClick={async () => { if (action.status === "cancelled" && !(await ask("Cancel this tournament?", { title: "Cancel tournament", confirmLabel: "Cancel tournament", cancelLabel: "Keep it", tone: "danger" }))) return; void run(`/api/admin/tournaments/${id}`, "PATCH", { status: action.status }, `Status → ${action.label}`); }}>{action.label}</button>
         ))}
-        {canBracket && <button className="btn btn-neon btn-sm" type="button" disabled={busy} onClick={() => { if (confirm("Generate (or regenerate) the bracket from approved entrants?")) void run(`/api/admin/tournaments/${id}/bracket`, "POST", undefined, (data: { entrants?: number }) => `Bracket drawn for ${data.entrants} entrants.`); }}><GitBranch size={14} />Draw bracket</button>}
+        {canBracket && <button className="btn btn-neon btn-sm" type="button" disabled={busy} onClick={async () => { if (await ask("Generate (or regenerate) the bracket from approved entrants?", { title: "Draw bracket", confirmLabel: "Draw bracket" })) void run(`/api/admin/tournaments/${id}/bracket`, "POST", undefined, (data: { entrants?: number }) => `Bracket drawn for ${data.entrants} entrants.`); }}><GitBranch size={14} />Draw bracket</button>}
       </div>
       <FeedbackNotice feedback={feedback} />
+      {dialog}
     </div>
   );
 }
@@ -85,12 +88,13 @@ export function ReviewButtons({ url, approve = "approved", reject = "rejected" }
 
 export function VerifyMatch({ matchId, a, b }: { matchId: string; a: { id: string; name: string }; b: { id: string; name: string } }) {
   const { run, busy, feedback } = useApi();
+  const { confirm: ask, dialog } = useConfirm();
   const [winner, setWinner] = useState(a.id);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const winnerName = winner === a.id ? a.name : b.name;
-    if (!confirm(`Confirm ${winnerName} as the winner? This cannot be undone.`)) return;
+    if (!(await ask(`Confirm ${winnerName} as the winner? This cannot be undone.`, { title: "Verify result", confirmLabel: "Confirm winner" }))) return;
     await run(`/api/admin/matches/${matchId}/verify`, "POST", { winnerRegistrationId: winner, result: { score: String(form.get("score") || "") }, evidenceUrl: form.get("evidence") || undefined }, `${winnerName} advances.`);
   }
   return (
@@ -102,6 +106,7 @@ export function VerifyMatch({ matchId, a, b }: { matchId: string; a: { id: strin
         <button className="btn btn-success btn-sm" type="submit" disabled={busy} style={{ minHeight: 46 }}><SubmitLabel busy={busy}><Check size={14} />Verify</SubmitLabel></button>
       </div>
       <FeedbackNotice feedback={feedback} />
+      {dialog}
     </form>
   );
 }

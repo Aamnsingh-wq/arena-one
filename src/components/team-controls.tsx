@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, LogOut, Send, UserMinus, X } from "lucide-react";
+import { useConfirm } from "@/components/confirm-dialog";
 import { FeedbackNotice, SubmitLabel } from "@/components/feedback";
 import { useApi } from "@/components/use-api";
 import { GAMES } from "@/lib/games";
@@ -72,9 +73,10 @@ export function InviteForm({ teamId }: { teamId: string }) {
 export function RosterAction({ teamId, playerId, mode, label }: { teamId: string; playerId: string; mode: "remove" | "leave" | "disband"; label: string }) {
   const router = useRouter();
   const { run, busy, feedback } = useApi();
+  const { confirm: ask, dialog } = useConfirm();
   const prompts = { remove: `Remove ${label} from the team?`, leave: "Leave this team?", disband: "Disband this team permanently?" };
   async function act() {
-    if (!confirm(prompts[mode])) return;
+    if (!(await ask(prompts[mode], { title: mode === "remove" ? "Remove member" : mode === "leave" ? "Leave team" : "Disband team", confirmLabel: mode === "remove" ? "Remove" : mode === "leave" ? "Leave" : "Disband", tone: mode === "remove" ? "primary" : "danger" }))) return;
     const result = await run(`/api/teams/${teamId}/members/${playerId}`, "DELETE", undefined, mode === "remove" ? `${label} was removed.` : "Done.");
     if (result.ok && mode !== "remove") router.push("/teams");
   }
@@ -85,6 +87,7 @@ export function RosterAction({ teamId, playerId, mode, label }: { teamId: string
         <SubmitLabel busy={busy}><Icon size={14} />{mode === "remove" ? "Remove" : mode === "leave" ? "Leave team" : "Disband team"}</SubmitLabel>
       </button>
       <FeedbackNotice feedback={feedback} />
+      {dialog}
     </span>
   );
 }

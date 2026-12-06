@@ -29,6 +29,12 @@
   --max: 1240px;
   --header-h: 68px;
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --crimson: #dc143c;
+  --crimson-rgb: 220, 20, 60;
+  /* Motion language: one set of curves, distances/durations tuned per breakpoint (see Motion section). */
+  --rv-y: 22px;
+  --rv-dur: .8s;
+  --rv-step: 70;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -86,7 +92,10 @@ a, button, summary, input, select, textarea, .chip, .tab { touch-action: manipul
   transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s, border-color .2s, filter .2s;
 }
 .btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
-.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
+.btn-primary:focus-visible { outline-color: #fff; }
+.btn:active { transform: translate3d(0, 0, 0) scale(.97); transition-duration: .08s; }
+.btn-primary:active { filter: brightness(.94); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .btn-primary { --btn-bg: var(--grad); --btn-fg: #fff; border: 0; background-size: 160% 100%; background-position: 0 0; text-shadow: 0 1px 8px rgba(0, 0, 0, .25); }
 .btn-primary:hover { background-position: 100% 0; filter: drop-shadow(0 6px 22px rgba(139, 92, 246, .45)); }
@@ -106,9 +115,13 @@ a, button, summary, input, select, textarea, .chip, .tab { touch-action: manipul
 /* ---------- Header ---------- */
 /* The blur lives on a pseudo-element: backdrop-filter on the header itself would make it the containing block of the
    position:fixed mobile menu and collapse the menu to the header's height. */
-.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); border-bottom: 1px solid var(--line); }
-.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(5, 6, 10, .72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
-.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--grad); opacity: .35; }
+.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); border-bottom: 1px solid transparent; transition: border-color .4s var(--ease); }
+html[data-scrolled] .site-header { border-bottom-color: var(--line); }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(5, 6, 10, .8); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); opacity: 0; transition: opacity .4s var(--ease); }
+html[data-scrolled] .site-header::before { opacity: 1; }
+@media (scripting: none) { .site-header::before { opacity: 1; } .site-header::after { opacity: .35; } }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--grad); opacity: 0; transition: opacity .4s var(--ease); }
+html[data-scrolled] .site-header::after { opacity: .35; }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 20px/1 var(--font-display); letter-spacing: .12em; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: #fff; background: var(--grad); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
@@ -190,7 +203,7 @@ a, button, summary, input, select, textarea, .chip, .tab { touch-action: manipul
 .search input { width: 100%; height: 40px; padding: 0 12px 0 38px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-strong); outline: none; }
 .search input:focus { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
 .tournament-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; }
-.tournament-card { --accent: var(--cyan); position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.tournament-card { --accent: var(--cyan); position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
 .tournament-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent), transparent 45%); box-shadow: 0 24px 60px -28px var(--accent); }
 .card-art { position: relative; height: 150px; overflow: hidden; background: radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--accent), transparent 55%), transparent 60%), linear-gradient(135deg, #12162a, #0a0c14); }
 .card-art::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--accent), transparent 85%) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent), transparent 85%) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(120deg, transparent 20%, #000 90%); }
@@ -392,15 +405,71 @@ a, button, summary, input, select, textarea, .chip, .tab { touch-action: manipul
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 13px; }
 
 /* ---------- Animations ---------- */
-.reveal { animation: rise .7s var(--ease) both; }
+.reveal { animation: rise var(--rv-dur) var(--ease) both; }
 .reveal-2 { animation-delay: .08s; } .reveal-3 { animation-delay: .16s; } .reveal-4 { animation-delay: .24s; }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, var(--rv-y), 0); } to { opacity: 1; transform: none; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes grid-move { to { background-position: 0 56px, 56px 0; } }
 @keyframes float { 50% { transform: translate(-30px, 30px) scale(1.05); } }
+
+/* ---------- Motion: one language for desktop, tablet and phone ---------- */
+/* Scroll reveal is driven by ScrollMotion through the Web Animations API (opacity + transform only, no DOM attribute
+   changes, so it cannot disturb React hydration); --rv-y / --rv-dur / --rv-step above set its distance, length and stagger. */
+
+/* Route change: opacity-only so sticky/fixed descendants are never affected. */
+.page-fade { animation: page-in .32s var(--ease) both; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+#scroll-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 24px; opacity: 0; pointer-events: none; }
+
+/* Interactive cards: gentle 3px lift with a crimson edge and glow (hover-capable devices only). */
+.card-hover, .tournament-card, .game-tile, .podium-card, .roster-card { transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+@media (hover: hover) {
+  .card-hover:hover, .tournament-card:hover, .game-tile:hover, .podium-card:hover, .roster-card:hover { transform: translate3d(0, -3px, 0); border-color: rgba(var(--crimson-rgb), .5); box-shadow: 0 14px 38px -18px rgba(var(--crimson-rgb), .6), 0 0 0 1px rgba(var(--crimson-rgb), .16); }
+  .hero-feature .tournament-card:hover { transform: rotate(-2deg) translate3d(0, -3px, 0); }
+  .btn:hover { transform: translate3d(0, -2px, 0); }
+}
+.hero-feature .tournament-card { transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+.chip, .tab { transition: color .2s, border-color .2s, background .2s, box-shadow .25s, transform .15s var(--ease); }
+.icon-btn { transition: border-color .2s, color .2s, transform .15s var(--ease); }
+.chip:active, .tab:active, .icon-btn:active { transform: scale(.95); }
+.nav-link, .link { transition: color .2s, background .2s; }
+
+/* Ambient crimson light: very slow transform-only drift behind a few key sections. */
+@keyframes drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-7%, 9%, 0) scale(1.14); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(8%, -7%, 0) scale(.92); } }
+.hero-bg::after, .cta-band::before, .event-hero::after, .team-banner::before {
+  content: ""; position: absolute; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--crimson-rgb), .16), rgba(var(--crimson-rgb), .05) 45%, transparent 68%);
+  will-change: transform; animation: drift-a 34s ease-in-out infinite alternate;
+}
+.hero-bg::after { width: 760px; height: 760px; left: 18%; bottom: -380px; }
+.cta-band, .event-hero, .team-banner { isolation: isolate; }
+.cta-band::before { z-index: -1; width: 560px; height: 560px; left: 30%; top: -300px; animation-name: drift-b; animation-duration: 38s; }
+.event-hero::after { z-index: -1; width: 620px; height: 620px; right: 5%; top: -320px; animation-duration: 40s; }
+.team-banner::before { z-index: -1; width: 560px; height: 560px; right: 8%; top: -300px; animation-duration: 40s; animation-name: drift-b; }
+
+/* Modal (native <dialog>): opacity + scale in, same out. */
+.modal { width: min(calc(100vw - 32px), 420px); max-width: none; padding: 0; margin: auto; color: var(--text); background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .85), 0 0 0 1px rgba(var(--crimson-rgb), .12); opacity: 0; transform: translate3d(0, 10px, 0) scale(.96); transition: opacity .22s var(--ease), transform .26s var(--ease); }
+.modal[data-state="open"] { opacity: 1; transform: none; }
+.modal::backdrop { background: rgba(3, 4, 8, .62); opacity: 0; transition: opacity .22s var(--ease); }
+.modal[data-state="open"]::backdrop { opacity: 1; }
+.modal-body { padding: 24px; }
+.modal h2 { font-size: 21px; margin-bottom: 8px; }
+.modal p { color: var(--text-2); }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+/* Tablet / phone: smaller travel, shorter durations, tighter stagger. */
+@media (max-width: 960px) { :root { --rv-y: 18px; --rv-dur: .7s; --rv-step: 60; } }
+@media (max-width: 640px) {
+  :root { --rv-y: 14px; --rv-dur: .6s; --rv-step: 50; }
+  .hero-bg::after { width: 420px; height: 420px; left: -10%; bottom: -200px; animation-duration: 46s; }
+  .cta-band::before, .event-hero::after, .team-banner::before { width: 340px; height: 340px; animation-duration: 50s; }
+  .modal-body { padding: 20px; }
+  .modal-actions .btn { flex: 1 1 140px; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -526,5 +595,6 @@ a, button, summary, input, select, textarea, .chip, .tab { touch-action: manipul
   .btn-primary:hover { filter: none; background-position: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-bg::after, .cta-band::before, .event-hero::after, .team-banner::before { animation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
