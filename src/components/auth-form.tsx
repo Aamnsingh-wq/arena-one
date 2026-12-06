@@ -52,9 +52,9 @@ export function AuthForm({ mode: initialMode, next = "/dashboard" }: { mode: "lo
   return (
     <form className="form" onSubmit={(event) => void submit(event)} noValidate={false}>
       {mode === "register" && (
-        <label className="field"><span>Player name</span><input name="username" autoComplete="username" minLength={3} maxLength={24} required pattern="[A-Za-z0-9_]+" title="3-24 letters, numbers, or underscores" placeholder="ace_sniper" /></label>
+        <label className="field"><span>Player name</span><input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} minLength={3} maxLength={24} required pattern="[A-Za-z0-9_]+" title="3-24 letters, numbers, or underscores" placeholder="ace_sniper" /></label>
       )}
-      <label className="field"><span>Email address</span><input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
+      <label className="field"><span>Email address</span><input name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} required placeholder="you@example.com" /></label>
       {mode !== "forgot" && (
         <label className="field">
           <span className="spread"><span>Password</span>{mode === "login" && <button className="text-btn" type="button" onClick={() => { setMode("forgot"); setFeedback(null); }}>Forgot password?</button>}</span>

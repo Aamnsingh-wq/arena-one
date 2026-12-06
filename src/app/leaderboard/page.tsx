@@ -41,8 +41,8 @@ export default async function LeaderboardPage({ searchParams }: Props) {
               </div>
             )}
             <div className="table-wrap">
-              <table className="table">
-                <thead><tr><th>Rank</th><th>Player</th><th className="num">Points</th><th className="num">Wins</th><th className="num">Events</th></tr></thead>
+              <table className="table table-compact">
+                <thead><tr><th>Rank</th><th>Player</th><th className="num">Points</th><th className="num">Wins</th><th className="num hide-xs">Events</th></tr></thead>
                 <tbody>
                   {players.map((player, index) => (
                     <tr key={player.player_id}>
@@ -50,7 +50,7 @@ export default async function LeaderboardPage({ searchParams }: Props) {
                       <td><span className="who"><Avatar name={player.display_name || player.username} src={player.avatar_url} /><span style={{ minWidth: 0 }}><span className="who-name" style={{ display: "block" }}>{player.display_name || player.username}</span><span className="who-sub">@{player.username}</span></span></span></td>
                       <td className="num" style={{ color: "var(--lime)" }}>{formatNumber(player.points_earned)}</td>
                       <td className="num">{player.match_wins}</td>
-                      <td className="num">{player.tournaments_played}</td>
+                      <td className="num hide-xs">{player.tournaments_played}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -60,17 +60,17 @@ export default async function LeaderboardPage({ searchParams }: Props) {
         ) : <EmptyState icon={Trophy} title="No ranked players yet">Rankings appear once players are approved into tournaments and results are verified.</EmptyState>
       ) : teams.length ? (
         <div className="table-wrap">
-          <table className="table">
-            <thead><tr><th>Rank</th><th>Team</th><th>Game</th><th className="num">Wins</th><th className="num">Events</th><th className="num">Roster</th></tr></thead>
+          <table className="table table-compact">
+            <thead><tr><th>Rank</th><th>Team</th><th className="hide-xs">Game</th><th className="num">Wins</th><th className="num hide-xs">Events</th><th className="num hide-xs">Roster</th></tr></thead>
             <tbody>
               {teams.map((team, index) => (
                 <tr key={team.team_id}>
                   <td className="rank-cell" style={index < 3 ? { color: ["var(--amber)", "#c8d2e6", "#cd7f32"][index] } : undefined}>{index + 1}</td>
                   <td><Link className="who" href={`/teams/${team.slug}`}><Avatar name={team.name} src={team.logo_url} /><span className="who-name">{team.name}</span></Link></td>
-                  <td><span className="badge">{gameName(team.game_slug)}</span></td>
+                  <td className="hide-xs"><span className="badge">{gameName(team.game_slug)}</span></td>
                   <td className="num">{team.match_wins}</td>
-                  <td className="num">{team.tournaments_played}</td>
-                  <td className="num">{team.members}</td>
+                  <td className="num hide-xs">{team.tournaments_played}</td>
+                  <td className="num hide-xs">{team.members}</td>
                 </tr>
               ))}
             </tbody>

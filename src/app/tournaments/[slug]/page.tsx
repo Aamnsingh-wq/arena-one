@@ -72,14 +72,14 @@ export default async function TournamentPage({ params }: Props) {
       </section>
 
       <div className="container page">
-        <div className="layout-sidebar">
+        <div className="layout-sidebar sidebar-first">
           <div className="stack" style={{ gap: 28 }}>
             {tournament.description && <section className="card"><h2 className="card-title">About this event</h2><p className="prose">{tournament.description}</p></section>}
 
             <section className="card">
               <div className="spread" style={{ marginBottom: 18 }}><h2 className="card-title" style={{ margin: 0 }}>Bracket</h2>{tournament.format !== "single_elimination" && <span className="badge">{FORMAT_LABELS[tournament.format]}</span>}</div>
               {tournament.format === "points" && tournament.standings.length ? (
-                <div className="table-wrap"><table className="table"><thead><tr><th>#</th><th>Entrant</th><th className="num">Score</th></tr></thead><tbody>
+                <div className="table-wrap"><table className="table table-compact"><thead><tr><th>#</th><th>Entrant</th><th className="num">Score</th></tr></thead><tbody>
                   {tournament.standings.map((row) => <tr key={row.position}><td className="rank-cell">{row.position}</td><td>{row.href ? <Link className="link" href={row.href}>{row.name}</Link> : row.name}</td><td className="num">{formatNumber(row.score)}</td></tr>)}
                 </tbody></table></div>
               ) : tournament.format === "points" ? (

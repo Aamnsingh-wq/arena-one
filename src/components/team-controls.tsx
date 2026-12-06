@@ -61,7 +61,7 @@ export function InviteForm({ teamId }: { teamId: string }) {
   return (
     <form className="stack" onSubmit={(event) => void submit(event)}>
       <div className="inline-form">
-        <label className="field"><span>Invite by username</span><input value={username} onChange={(event) => setUsername(event.target.value)} required minLength={3} maxLength={25} placeholder="@player_name" autoComplete="off" /></label>
+        <label className="field"><span>Invite by username</span><input value={username} onChange={(event) => setUsername(event.target.value)} required minLength={3} maxLength={25} placeholder="@player_name" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} /></label>
         <button className="btn btn-neon" type="submit" disabled={busy}><SubmitLabel busy={busy}><Send size={15} />Invite</SubmitLabel></button>
       </div>
       <FeedbackNotice feedback={feedback} />
